@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hyy Prachi 🖤</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,Segoe UI;}
+
+body{
+  background: radial-gradient(circle at top, #1a0010, #000);
+  color:#fff;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+.hero h1{
+  font-size:3rem;
+  color:#ff4d8d;
+  animation:fade 1.5s ease forwards;
+}
+
+.cat{
+  font-size:4rem;
+  margin-top:10px;
+  animation:bounce 1.2s infinite;
+}
+
+.scroll{
+  position:absolute;
+  bottom:25px;
+  opacity:0;
+  color:#ff4d8d;
+  animation:show 1s ease forwards;
+  animation-delay:2s;
+}
+
+/* SECTION */
+.section{
+  padding:70px 15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:50px;
+}
+
+/* CARD */
+.card{
+  background:linear-gradient(145deg,#1c0010,#000);
+  padding:15px;
+  border-radius:25px;
+  box-shadow:0 25px 50px rgba(255,0,100,.25);
+  max-width:320px;
+  text-align:center;
+  transform:translateY(30px);
+  opacity:0;
+  transition:.6s ease;
+}
+
+.card.show{
+  transform:none;
+  opacity:1;
+}
+
+.card img, video{
+  width:100%;
+  border-radius:20px;
+}
+
+.caption{
+  margin-top:12px;
+  color:#ff6fae;
+  font-weight:600;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  font-size:18px;
+  color:#ff2f6d;
+  animation:float 4s linear forwards;
+  pointer-events:none;
+}
+
+/* MOBILE ONLY SMOOTH */
+@media(min-width:768px){
+  .scroll{display:none;}
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1}
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+@keyframes show{
+  to{opacity:1}
+}
+@keyframes float{
+  0%{transform:translateY(0) scale(1);opacity:1}
+  100%{transform:translateY(-220px) scale(2);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/16/audio_6b2c5f3d3a.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Hyy Prachi 🖤</h1>
+  <div class="cat">🐱</div>
+  <div class="scroll">↓ scroll ↓</div>
+</section>
+
+<!-- CONTENT -->
+<section class="section">
+
+  <div class="card">
+    <img src="https://i.ibb.co/PZfR4Gxv/Snapchat-1899070407.jpg">
+    <div class="caption">Soft heart. Sharp mind. Rare combo ✨</div>
+  </div>
+
+  <div class="card">
+    <img src="https://i.ibb.co/cSxLkK4L/Snapchat-1944179813.jpg">
+    <div class="caption">Grace that feels calm, not loud 🖤</div>
+  </div>
+
+  <div class="card">
+    <img src="https://i.ibb.co/gbWBvMJc/Snapchat-147593092.jpg">
+    <div class="caption">Some people just feel like home ❤️</div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="card">
+    <video controls>
+      <source src="PASTE_YOUR_VIDEO_LINK_HERE.mp4" type="video/mp4">
+    </video>
+    <div class="caption">This moment deserved forever 🎥</div>
+  </div>
+
+</section>
+
+<script>
+const music=document.getElementById("bgm");
+document.body.addEventListener("click",()=>music.play(),{once:true});
+
+/* hearts */
+function heart(x,y){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=x+"px";
+  h.style.top=y+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+}
+
+document.addEventListener("touchstart",e=>{
+  let t=e.touches[0];
+  heart(t.clientX,t.clientY);
+});
+document.addEventListener("mousemove",e=>{
+  heart(e.clientX,e.clientY);
+});
+
+/* scroll animation */
+const cards=document.querySelectorAll(".card");
+window.addEventListener("scroll",()=>{
+  cards.forEach(c=>{
+    if(c.getBoundingClientRect().top < window.innerHeight-80){
+      c.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
